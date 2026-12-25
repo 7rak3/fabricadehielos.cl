@@ -28,8 +28,8 @@ Las rutas del sitio son absolutas (`/css/...`, `/assets/...`), pensadas para ser
 
 ## Deploy
 
-- **Automático:** cada push a `main` en GitHub (`7rak3/fabricadehielos.cl`) despliega a producción vía integración Git de Vercel.
-- **Manual:** `vercel deploy --prod` desde esta carpeta (proyecto `fabricadehielos.cl` en el equipo `7rak3s-projects`).
+- **Manual (activo hoy):** `vercel deploy --prod` desde esta carpeta (proyecto `fabricadehielos.cl` en el equipo `7rak3s-projects`).
+- **Automático con Git (pendiente de conectar):** el repositorio `7rak3/fabricadehielos.cl` ya está en GitHub, pero la GitHub App de Vercel todavía no tiene acceso a él. Para activarlo: GitHub → Settings → Applications → Vercel → Configure → Repository access → agregar `fabricadehielos.cl`; luego `vercel git connect https://github.com/7rak3/fabricadehielos.cl`. Una vez conectado, cada push a `main` despliega a producción.
 
 ## Dominio y DNS
 
