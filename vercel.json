@@ -1,21 +1,43 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "astro",
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/hielo-para-negocios", "destination": "/?para=negocios", "permanent": false },
+    { "source": "/hielo-para-restaurantes", "destination": "/?para=restaurantes", "permanent": false },
+    { "source": "/hielo-para-hoteles", "destination": "/?para=hoteles", "permanent": false },
+    { "source": "/hielo-para-minimarkets", "destination": "/?para=minimarkets", "permanent": false },
+    { "source": "/hielo-para-eventos", "destination": "/?para=eventos", "permanent": false },
+    { "source": "/(hielo-en-cubos|hielo-en-tubo|hielo-frappe|contacto)", "has": [{ "type": "query", "key": "gad_campaignid", "value": "24677045227" }], "destination": "/hielo-en-nunoa", "permanent": false },
+    { "source": "/(hielo-en-cubos|hielo-en-tubo|hielo-frappe|contacto)", "has": [{ "type": "query", "key": "gad_campaignid", "value": "24677046886" }], "destination": "/hielo-en-algarrobo", "permanent": false },
+    { "source": "/hielo-en-cubos", "destination": "/#productos", "permanent": false },
+    { "source": "/hielo-en-tubo", "destination": "/#productos", "permanent": false },
+    { "source": "/hielo-frappe", "destination": "/#productos", "permanent": false },
+    { "source": "/contacto", "destination": "/#cotizar", "permanent": false },
+    { "source": "/hielo-en-el-quisco", "destination": "/hielo-en-algarrobo", "permanent": false },
+    { "source": "/hielo-en-valparaiso", "destination": "/#cobertura", "permanent": false },
+    { "source": "/hielo-en-vina-del-mar", "destination": "/#cobertura", "permanent": false }
+  ],
   "headers": [
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
-      ]
+      "source": "/_astro/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/fonts/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/vaso/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
     },
     {
       "source": "/(.*)",
       "headers": [
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
-        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
       ]
     }
   ]

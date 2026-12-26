@@ -1,0 +1,6 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-hielo-andino.png';
+const { width = 84, eager = false } = Astro.props as { width?: number; eager?: boolean };
+---
+<Image class="logo" src={logo} alt="Hielo Andino, agua purificada" width={width} densities={[1, 2, 3]} loading={eager ? 'eager' : 'lazy'} />

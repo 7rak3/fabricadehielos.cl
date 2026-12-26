@@ -1,0 +1,39 @@
+---
+// Un vaso que se llena de hielo, se sirve y transpira a medida que se baja. Los cuadros están en public/vaso (ver README).
+import { Picture } from 'astro:assets';
+import servido from '../assets/vaso-servido.webp';
+---
+<section class="vaso" data-vaso>
+  <div class="container vaso-grid">
+    <div class="vaso-escena">
+      <div class="vaso-marco">
+        <Picture src={servido} alt="Vaso con hielo hasta el borde, una bebida fría y el vidrio transpirando" formats={['avif']} fallbackFormat="webp" widths={[480, 720]} sizes="(max-width: 900px) 340px, 580px" loading="lazy" />
+        <canvas aria-hidden="true"></canvas>
+      </div>
+    </div>
+    <div class="vaso-txt">
+      <h2 data-entra>Hielo confiable, entregado a tiempo</h2>
+      <ul class="razones">
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-drop"/></svg><div><h3>Agua purificada</h3><p>Hielo apto para consumo, elaborado con agua purificada.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg><div><h3>Despacho programado</h3><p>Entregas en Santiago y a la costa, coordinadas por WhatsApp.</p></div></li>
+        <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg><div><h3>Para tu rubro</h3><p>Abastecemos restaurantes y bares, hoteles, minimarkets, botillerías y eventos, además de ferias y pescaderías. También por mayor.</p></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<script>
+  const seccion = document.querySelector<HTMLElement>('[data-vaso]')!;
+  // cada razón se enciende al pasar por el centro de la pantalla
+  const luz = new IntersectionObserver((l) => l.forEach((e) => e.target.classList.toggle('activa', e.isIntersecting)), { rootMargin: '-46% 0px -34% 0px' });
+  seccion.querySelectorAll('.razones li').forEach((li) => luz.observe(li));
+  seccion.classList.add('atento');
+  const red = (navigator as any).connection;
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !red?.saveData && !/2g/.test(red?.effectiveType ?? '')) {
+    const cerca = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      cerca.disconnect();
+      import('../scripts/vaso').then((m) => m.vaso(seccion));
+    }, { rootMargin: '120% 0px' });
+    cerca.observe(seccion);
+  }
+</script>

@@ -1,0 +1,16 @@
+---
+import Cotizador from './Cotizador.astro';
+---
+<section class="section pedido" id="cotizar">
+  <div class="container dos-col">
+    <div>
+      <h2 data-entra>Pide tu hielo en tres pasos</h2>
+      <ol class="pasos" data-avance>
+        <li data-entra><strong>Cuéntanos qué necesitas.</strong> Formato, cantidad, comuna y fecha.</li>
+        <li data-entra><strong>Te respondemos por WhatsApp.</strong> Con disponibilidad y valores.</li>
+        <li data-entra><strong>Coordinamos la entrega.</strong> Despacho programado, o nos visitas en Garibaldi 1553, Ñuñoa.</li>
+      </ol>
+    </div>
+    <div data-entra><Cotizador /></div>
+  </div>
+</section>

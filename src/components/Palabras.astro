@@ -1,0 +1,5 @@
+---
+// Titular que entra palabra por palabra (solo CSS, no depende de que cargue el JavaScript)
+const { t } = Astro.props as { t: string };
+---
+{t.split(' ').map((p, i) => <><span class="pal" style={`--i:${i}`}>{p}</span>{' '}</>)}

@@ -6,3 +6,11 @@ Thumbs.db
 
 .vercel
 .env*
+
+dist
+.astro
+
+# El repositorio es público: material del cliente y ajustes locales quedan fuera
+*.pdf
+graficas/
+.claude/

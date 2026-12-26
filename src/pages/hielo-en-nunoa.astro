@@ -1,0 +1,71 @@
+---
+// Aterrizaje de los anuncios para público final (3 km alrededor de Garibaldi 1553): la acción es ir al local.
+import Base from '../layouts/Base.astro';
+import Vidrio from '../components/Vidrio.astro';
+import Palabras from '../components/Palabras.astro';
+import Productos from '../components/Productos.astro';
+import Foto from '../components/Foto.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, MAPS_DIRECTIONS, MAPS_EMBED, WAZE, wa } from '../config/site';
+const msg = 'Hola, quiero ir a comprar hielo a Garibaldi 1553. ¿Tienen disponible?';
+const faqs = [
+  { q: '¿Dónde comprar hielo en Ñuñoa?', a: 'En la fábrica de Hielo Andino, Garibaldi 1553, Ñuñoa. Atendemos a público.' },
+  { q: '¿Qué horario tienen?', a: 'Atendemos de lunes a sábado, de 08:00 a 17:00 h.' },
+  { q: '¿Tengo que avisar antes de ir?', a: 'Te conviene escribirnos por WhatsApp antes de venir, así te confirmamos disponibilidad y valores.' },
+  { q: '¿Qué hielo puedo comprar?', a: 'Cubo Gourmet, tubo y microcubo (frappé), todos de agua purificada.' },
+];
+---
+<Base
+  title="Hielo en Ñuñoa y alrededores | Hielo Andino"
+  description="Compra hielo directo en la fábrica, en Garibaldi 1553, Ñuñoa. Lunes a sábado, 08:00 a 17:00 h."
+  msg={msg} landing visita
+>
+  <section class="hero hero-land con-foto">
+    <Vidrio />
+    <div class="container hero-grid">
+      <div>
+        <h1><Palabras t="Venta de hielo en Ñuñoa y alrededores, directo en la fábrica" /></h1>
+        <p class="lead sube" style="--i:3">Somos la fábrica de hielo del barrio y atendemos a público. Ven a buscar tu hielo en cubos, tubo o frappé.</p>
+        <p class="direccion sube" style="--i:4"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg><span><strong>{SITE.address.street}, {SITE.address.commune}</strong>Cerca de Manuel Montt con Sucre<br />{SITE.address.hours}</span></p>
+        <div class="actions sube" style="--i:5">
+          <a class="btn btn-claro" href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar</a>
+          <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Preguntar si hay</a>
+        </div>
+      </div>
+      <iframe class="map" src={MAPS_EMBED} title="Mapa de Hielo Andino en Garibaldi 1553, Ñuñoa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head" data-entra><h2>Qué hielo puedes llevar</h2><p class="lead">Tres formatos, todos de agua purificada.</p></div>
+      <Productos accion="Preguntar si hay" pide={(hielo) => `Hola, quiero ir a comprar ${hielo} a Garibaldi 1553. ¿Tienen disponible?`} />
+    </div>
+  </section>
+
+  <section class="section confianza">
+    <div class="container dos-col">
+      <Foto variant="pila" />
+      <div>
+        <h2 data-entra>Pasa, elige y llévatelo</h2>
+        <ol class="pasos" data-avance>
+          <li data-entra><strong>Pregunta si hay.</strong> Escríbenos y te confirmamos disponibilidad y valores.</li>
+          <li data-entra><strong>Ven a Garibaldi 1553.</strong> <a href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions-pasos">Abre la ruta en Google Maps</a> o <a href={WAZE} target="_blank" rel="noopener" data-cta="directions-waze">en Waze</a>.</li>
+          <li data-entra><strong>Llévate tu hielo.</strong> Trae un cooler si puedes, así llega entero a tu casa.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+
+  <section class="section otros">
+    <div class="container dos-col" data-entra>
+      <div class="head"><h2>¿Es para tu negocio?</h2><p class="lead">A restaurantes, bares, hoteles, minimarkets y botillerías les despachamos al local.</p></div>
+      <div><a class="btn btn-primary" href="/#cotizar">Cotizar para mi negocio <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </section>
+
+  <CtaBand text="Que no te falte hielo" nota={`${SITE.address.street}, ${SITE.address.commune}. ${SITE.address.hours}.`} msg={msg} visita />
+</Base>

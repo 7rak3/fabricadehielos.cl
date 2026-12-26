@@ -1,0 +1,22 @@
+---
+import { Picture } from 'astro:assets';
+import cubos from '../assets/cubo-gourmet.webp';
+import frappe from '../assets/microcubo-contraste.webp';
+import pila from '../assets/pila-hielo.webp';
+import tubo from '../assets/tubo.webp';
+
+interface Props { variant: 'cubos' | 'frappe' | 'tubo' | 'pila'; sizes?: string; eager?: boolean }
+const { variant, sizes = '(max-width: 900px) 92vw, 560px', eager = false } = Astro.props;
+const fotos = {
+  cubos: { src: cubos, alt: 'Hielo en cubos Cubo Gourmet de Hielo Andino' },
+  frappe: { src: frappe, alt: 'Hielo frappé en microcubo de Hielo Andino' },
+  pila: { src: pila, alt: 'Pila de hielo en cubos de agua purificada' },
+  // imagen 3D provisoria: el cliente aún no entrega foto del hielo en tubo
+  tubo: { src: tubo, alt: 'Ilustración de hielo en tubo' },
+};
+const foto = fotos[variant];
+---
+<div class={`foto foto-${variant}`} data-entra={variant === 'pila' ? 'cae' : undefined}>
+  <Picture src={foto.src} alt={foto.alt} formats={['avif']} fallbackFormat="webp" widths={[400, 640, 960, 1300]} sizes={sizes}
+    loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : 'auto'} />
+</div>

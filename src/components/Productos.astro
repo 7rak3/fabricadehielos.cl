@@ -1,0 +1,18 @@
+---
+import Foto from './Foto.astro';
+import { PRODUCTS, wa } from '../config/site';
+// pide: mensaje de WhatsApp para cada hielo. accion: texto del enlace
+const { pide = (hielo) => `Hola, quiero cotizar ${hielo}.`, accion = 'Cotizar' } = Astro.props as { pide?: (hielo: string) => string; accion?: string };
+---
+<div class="productos">
+  {PRODUCTS.map((p, i) => (
+    <div class={`prod${i === 0 ? ' prod-main' : ''}`} data-entra="cae">
+      <Foto variant={p.foto} sizes={i === 0 ? '(max-width: 900px) 92vw, 660px' : '(max-width: 900px) 92vw, 260px'} />
+      <div class="prod-txt">
+        <h3>{p.name}</h3>
+        <p>{p.short}</p>
+        <a class="more" href={wa(pide(p.pedir))} target="_blank" rel="noopener" data-cta="whatsapp-producto" aria-label={`${accion}: ${p.name}, por WhatsApp`}><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> {accion}</a>
+      </div>
+    </div>
+  ))}
+</div>

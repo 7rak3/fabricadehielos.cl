@@ -1,0 +1,88 @@
+---
+import Base from '../layouts/Base.astro';
+import Vidrio from '../components/Vidrio.astro';
+import Palabras from '../components/Palabras.astro';
+import Vaso from '../components/Vaso.astro';
+import Ruta from '../components/Ruta.astro';
+import Productos from '../components/Productos.astro';
+import Pedido from '../components/Pedido.astro';
+import Zonas from '../components/Zonas.astro';
+import Faq from '../components/Faq.astro';
+import Map from '../components/Map.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, ANUNCIOS, wa, type Faq as FaqT } from '../config/site';
+const faqs: FaqT[] = [
+  { q: '¿Dónde comprar hielo en Ñuñoa y Santiago?', a: 'En Hielo Andino, Garibaldi 1553, Ñuñoa. Vendemos hielo de agua purificada: Cubo Gourmet, tubo y microcubo (frappé).' },
+  { q: '¿Qué horario de atención tienen?', a: 'Atendemos de lunes a sábado, de 08:00 a 17:00 h.' },
+  { q: '¿Despachan hielo a Valparaíso, Viña del Mar, Algarrobo y El Quisco?', a: 'Sí, hacemos despachos programados a Valparaíso, Viña del Mar, Algarrobo y El Quisco, además de Santiago.' },
+  { q: '¿El hielo es de agua purificada?', a: 'Sí. Todo nuestro hielo se elabora con agua purificada.' },
+  { q: '¿Qué formatos de hielo tienen?', a: 'Cubo Gourmet (nuestro producto principal), tubo y microcubo (frappé), orientado a barras y coctelería.' },
+  { q: '¿Cómo cotizo?', a: 'Escríbenos o llámanos por WhatsApp y te respondemos con disponibilidad y valores.' },
+];
+---
+<Base
+  title="Hielo Andino | Venta de hielo en Ñuñoa y Santiago"
+  description="Hielo de agua purificada para negocios y eventos: Cubo Gourmet, tubo y microcubo. Cotiza por WhatsApp."
+>
+  <section class="hero hero-foto con-foto">
+    <Vidrio vivo />
+    <div class="container hero-txt">
+      <h1><Palabras t="Venta de hielo en Ñuñoa y Santiago, directo a tu negocio." /></h1>
+      <p class="lead sube" style="--i:4">Cubo Gourmet, tubo y microcubo de agua purificada para restaurantes, bares, hoteles, minimarkets, botillerías y eventos. Despachamos en Santiago y la costa.</p>
+      <div class="actions sube" style="--i:6">
+        <a class="btn btn-wa" href={wa()} target="_blank" rel="noopener" data-cta="whatsapp-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+        <a class="btn btn-glass" href={`tel:${SITE.phone}`} data-cta="call-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Llamar</a>
+      </div>
+      <p class="hero-dato sube" style="--i:8"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> <span>¿Vienes a buscarlo? <a href="/hielo-en-nunoa">{SITE.address.street}, {SITE.address.commune}</a>. {SITE.address.hours}</span></p>
+    </div>
+  </section>
+  <script is:inline define:vars={{ ANUNCIOS, normal: wa() }}>
+    // Quien llega de un anuncio por rubro ve el título de ese anuncio, y sus mensajes de WhatsApp lo dicen
+    const para = new URLSearchParams(location.search).get('para');
+    const [, a] = Object.entries(ANUNCIOS).find(([clave]) => clave === para) || [];
+    if (a) {
+      document.querySelector('h1').replaceChildren(...a.h1.split(' ').flatMap((palabra, i) => {
+        const s = document.createElement('span');
+        s.className = 'pal'; s.style.setProperty('--i', i); s.textContent = palabra;
+        return [s, ' '];
+      }));
+      document.querySelector('.hero .lead').textContent = a.lead;
+      const enlaces = () => document.querySelectorAll(`a[href="${normal}"]`).forEach((e) => { e.href = a.wa; });
+      enlaces();
+      document.addEventListener('DOMContentLoaded', () => {
+        enlaces();
+        document.querySelector('.cta-band h2').textContent = a.cierre;
+        document.querySelectorAll('[name=rubro]').forEach((r) => { r.checked = r.value === a.rubro; });
+      });
+    }
+  </script>
+
+  <section class="section" id="productos">
+    <div class="container">
+      <div class="head" data-entra>
+        <h2>Tres formatos de hielo para cada necesidad</h2>
+        <p class="lead">Elige según tu operación. Todos se elaboran con agua purificada.</p>
+      </div>
+      <Productos />
+    </div>
+  </section>
+
+  <Vaso />
+
+  <Pedido />
+
+  <section class="section" id="cobertura">
+    <div class="container dos-col">
+      <div class="head" data-entra>
+        <h2>Hielo en Ñuñoa, con despacho a la costa</h2>
+        <p class="lead">Llegamos a Valparaíso, Viña del Mar, Algarrobo y El Quisco. Consulta también por otras comunas.</p>
+        <Ruta />
+      </div>
+      <Zonas />
+    </div>
+  </section>
+
+  <Map />
+  <Faq items={faqs} />
+  <CtaBand />
+</Base>

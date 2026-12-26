@@ -1,0 +1,29 @@
+---
+import Logo from './Logo.astro';
+import { SITE, MAPS_DIRECTIONS, wa } from '../config/site';
+// landing: sin menú, para que quien llega de un anuncio vea una sola acción. visita: la acción es ir al local.
+const { msg, landing = false, visita = false } = Astro.props as { msg?: string; landing?: boolean; visita?: boolean };
+// en el inicio el enlace es solo el ancla, para no recargar la página de quien viene de un anuncio
+const inicio = /^\/(index(\.html)?)?$/.test(Astro.url.pathname) ? '' : '/';
+const links = [
+  [`${inicio}#productos`, 'Productos'],
+  [`${inicio}#cobertura`, 'Despacho'],
+  [`${inicio}#donde-estamos`, 'Dónde estamos'],
+];
+---
+<header class:list={["site-header", { landing }]}>
+  <div class="container header-inner">
+    <a href="/" class="brand" aria-label="Hielo Andino, inicio"><Logo width={76} eager /></a>
+    {!landing && <nav class="nav" aria-label="Principal">{links.map(([h, t]) => <a href={h}>{t}</a>)}</nav>}
+    <div class="header-cta">
+      <a class="tel" href={`tel:${SITE.phone}`} data-cta="call-header"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg><span>{SITE.phoneDisplay}</span></a>
+      {visita
+        ? <a class="btn btn-claro btn-sm" href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions-header">Cómo llegar</a>
+        : <a class="btn btn-wa btn-sm" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-header">Cotizar</a>}
+      {!landing && <details class="menu">
+        <summary aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg></summary>
+        <nav aria-label="Menú móvil">{links.map(([h, t]) => <a href={h}>{t}</a>)}</nav>
+      </details>}
+    </div>
+  </div>
+</header>

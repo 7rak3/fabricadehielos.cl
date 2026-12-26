@@ -1,0 +1,8 @@
+*.pdf
+graficas
+.claude
+dist
+.astro
+.env*
+node_modules
+*.log

@@ -1,0 +1,63 @@
+---
+// Aterrizaje de los anuncios para negocios de la costa. Nombra a los dos pueblos porque sirve para ambos.
+import Base from '../layouts/Base.astro';
+import Vidrio from '../components/Vidrio.astro';
+import Palabras from '../components/Palabras.astro';
+import Cotizador from '../components/Cotizador.astro';
+import Productos from '../components/Productos.astro';
+import Foto from '../components/Foto.astro';
+import Faq from '../components/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { SITE, wa } from '../config/site';
+const msg = 'Hola, quiero cotizar hielo para mi negocio en Algarrobo y El Quisco.';
+const faqs = [
+  { q: '¿A quién le despachan hielo en Algarrobo y El Quisco?', a: 'En Algarrobo y El Quisco despachamos solo a negocios: restaurantes, bares, minimarkets, botillerías, hoteles y cabañas.' },
+  { q: '¿Cómo coordino el despacho?', a: 'Escríbenos por WhatsApp con el tipo de negocio, el formato, la cantidad y los días. Te respondemos con disponibilidad y valores.' },
+  { q: '¿Qué formatos de hielo tienen?', a: 'Cubo Gourmet, tubo y microcubo (frappé), todos de agua purificada.' },
+];
+---
+<Base
+  title="Hielo para negocios en Algarrobo y El Quisco | Hielo Andino"
+  description="Hielo de agua purificada para restaurantes, bares, minimarkets, botillerías, hoteles y cabañas de Algarrobo y El Quisco. Cotiza por WhatsApp."
+  msg={msg} landing
+>
+  <section class="hero hero-land con-foto">
+    <Vidrio />
+    <div class="container hero-grid">
+      <div>
+        <h1><Palabras t="Hielo para negocios en Algarrobo y El Quisco" /></h1>
+        <p class="lead sube" style="--i:3">Abastecemos restaurantes, bares, minimarkets, botillerías, hoteles y cabañas, con despacho programado directo de fábrica.</p>
+        <div class="actions sube" style="--i:4">
+          <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Cotizar por WhatsApp</a>
+          <a class="btn btn-glass" href={`tel:${SITE.phone}`} data-cta="call-hero"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> Llamar</a>
+        </div>
+        <p class="hero-dato sube" style="--i:5"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg> <span>Despacho a Algarrobo y El Quisco. Venta solo a negocios.</span></p>
+      </div>
+      <Cotizador negocio ejComuna="Algarrobo o El Quisco" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="head" data-entra><h2>Elige el hielo para tu operación</h2><p class="lead">Tres formatos, todos de agua purificada.</p></div>
+      <Productos pide={(hielo) => `Hola, quiero cotizar ${hielo} para mi negocio en Algarrobo y El Quisco.`} />
+    </div>
+  </section>
+
+  <section class="section confianza">
+    <div class="container dos-col">
+      <Foto variant="pila" />
+      <div>
+        <h2 data-entra>Así trabajamos con negocios</h2>
+        <ol class="pasos" data-avance>
+          <li data-entra><strong>Dinos qué necesitas.</strong> Formato, cantidad y qué días.</li>
+          <li data-entra><strong>Te cotizamos por WhatsApp.</strong> Con disponibilidad y valores.</li>
+          <li data-entra><strong>Coordinamos el despacho.</strong> Directo a tu local en Algarrobo y El Quisco.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+  <CtaBand text="Cotiza hielo para tu negocio en Algarrobo y El Quisco" msg={msg} />
+</Base>

@@ -1,0 +1,21 @@
+---
+import { Picture } from 'astro:assets';
+import banda from '../assets/hielo-banda.webp';
+import { SITE, MAPS_DIRECTIONS, wa } from '../config/site';
+const {
+  text = 'Cotiza hielo para tu negocio o evento', msg, visita = false,
+  nota = 'Respondemos por WhatsApp con disponibilidad y valores.',
+} = Astro.props as { text?: string; msg?: string; visita?: boolean; nota?: string };
+---
+<section class="cta-band" data-avance>
+  <Picture class="bg" src={banda} alt="" formats={['avif']} fallbackFormat="webp" widths={[800, 1400, 2200]} sizes="100vw" />
+  <div class="container cta-inner">
+    <h2 data-entra>{text}</h2>
+    <p data-entra>{nota}</p>
+    <div class="actions" data-entra>
+      {visita && <a class="btn btn-claro" href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions-band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"/></svg> Cómo llegar</a>}
+      <a class="btn btn-wa" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> {visita ? 'Preguntar por WhatsApp' : 'Cotizar por WhatsApp'}</a>
+      {!visita && <a class="btn btn-glass" href={`tel:${SITE.phone}`} data-cta="call-band"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone"/></svg> {SITE.phoneDisplay}</a>}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import { SITE, MAPS_DIRECTIONS, MAPS_EMBED } from '../config/site';
+---
+<section class="section" id="donde-estamos" aria-labelledby="donde-title">
+  <div class="container map-grid">
+    <div data-entra>
+      <h2 id="donde-title">Hielo en Ñuñoa: visítanos en Garibaldi 1553</h2>
+      <p class="lead">{SITE.address.full}</p>
+      <p><strong>Horario:</strong> {SITE.address.hours}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions"><svg class="ic" viewBox="0 0 24 24"><use href="#i-pin"/></svg> Cómo llegar</a>
+        <a class="btn btn-ghost" href={`tel:${SITE.phone}`} data-cta="call-map"><svg class="ic" viewBox="0 0 24 24"><use href="#i-phone"/></svg> Llamar</a>
+      </div>
+    </div>
+    <div data-entra><iframe class="map" src={MAPS_EMBED} title="Mapa de Hielo Andino en Garibaldi 1553, Ñuñoa" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>

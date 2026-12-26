@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../config/site';
+---
+<Base title="Privacidad | Hielo Andino" description="Qué datos usa el sitio de Hielo Andino, para qué y cómo contactarnos.">
+  <section class="section">
+    <div class="container narrow texto">
+      <h1>Privacidad</h1>
+      <p class="lead">Esta página explica qué información se usa cuando visitas {SITE.url.replace('https://', '')}.</p>
+      <h2>Cotizaciones por WhatsApp</h2>
+      <p>El cotizador arma un mensaje con lo que escribes y abre WhatsApp. El sitio no guarda esos datos: nos llegan solo si decides enviar el mensaje. Los usamos para responder tu cotización y coordinar la entrega. WhatsApp trata tus datos según sus propias condiciones.</p>
+      <h2>Medición y publicidad</h2>
+      <p>Usamos Google Tag Manager y Google Ads para saber cuántas personas llegan desde nuestros avisos y cuántas nos contactan. Para eso, Google puede usar cookies e identificadores de tu dispositivo. Puedes bloquear o borrar las cookies en tu navegador y ajustar los anuncios que ves en <a href="https://myadcenter.google.com" target="_blank" rel="noopener">Mi centro de anuncios de Google</a>.</p>
+      <h2>Mapa</h2>
+      <p>El mapa de nuestra ubicación lo entrega Google Maps, que puede recibir datos técnicos de tu visita, como tu dirección IP.</p>
+      <h2>Consultas sobre tus datos</h2>
+      <p>Si quieres saber qué datos tuyos tenemos, corregirlos o pedir que los borremos, escríbenos o llámanos al <a href={`tel:${SITE.phone}`} data-cta="call-privacidad">{SITE.phoneDisplay}</a>, o visítanos en {SITE.address.full}.</p>
+    </div>
+  </section>
+</Base>

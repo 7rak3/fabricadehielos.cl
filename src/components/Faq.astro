@@ -1,0 +1,17 @@
+---
+import type { Faq } from '../config/site';
+const { items, title = 'Preguntas frecuentes' } = Astro.props as { items: Faq[]; title?: string };
+---
+<section class="section" aria-labelledby="faq-title">
+  <div class="container narrow">
+    <h2 id="faq-title" data-entra>{title}</h2>
+    <div class="faq">
+      {items.map((f) => (
+        <details data-entra>
+          <summary>{f.q}</summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

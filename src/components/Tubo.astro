@@ -1,0 +1,19 @@
+---
+// Ilustración provisoria: el cliente aún no entrega foto del hielo en tubo.
+const tubos = [[118, 176, -14], [212, 150, 6], [300, 190, 18]];
+---
+<svg class="tubo" viewBox="0 0 420 300" role="img" aria-label="Ilustración de hielo en tubo">
+  <defs>
+    <linearGradient id="t-c" x1="0" x2="1"><stop offset="0" stop-color="#5fb4e6"/><stop offset=".3" stop-color="#eaf8ff"/><stop offset=".62" stop-color="#a5d9f5"/><stop offset="1" stop-color="#3b93cd"/></linearGradient>
+    <linearGradient id="t-a" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bfe6fa"/></linearGradient>
+    <linearGradient id="t-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f6ea8"/><stop offset="1" stop-color="#6bbbe8"/></linearGradient>
+  </defs>
+  {tubos.map(([x, y, r]) => (
+    <g transform={`translate(${x} ${y}) rotate(${r})`}>
+      <path d="M-42-78V72a42 17 0 0 0 84 0V-78Z" fill="url(#t-c)"/>
+      <path d="M-24-52V66" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+      <ellipse cy="-78" rx="42" ry="17" fill="url(#t-a)"/>
+      <ellipse cy="-77" rx="18" ry="7" fill="url(#t-h)"/>
+    </g>
+  ))}
+</svg>

@@ -1,0 +1,41 @@
+---
+import { SITE, PRODUCTS, COMUNAS, RUBROS } from '../config/site';
+// negocio: pregunta qué días necesita hielo, en vez de una fecha única
+const { negocio = false, ejComuna = 'Ej: Ñuñoa' } = Astro.props as { negocio?: boolean; ejComuna?: string };
+---
+<form class="cotizador" action={`https://wa.me/${SITE.phone.replace('+', '')}`} method="get" target="_blank" data-cotizador>
+  <input type="hidden" name="text" value={negocio ? 'Hola, quiero cotizar hielo para mi negocio.' : 'Hola, quiero cotizar hielo.'} />
+  {negocio ? <h2>Cotiza en un minuto</h2> : <h3>Arma tu cotización</h3>}
+  <fieldset>
+    <legend>¿Para qué es?</legend>
+    <div class="opciones">
+      {RUBROS.map((r) => <label><input type="radio" name="rubro" value={r} data-campo="Para" /><span>{r}</span></label>)}
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Formato</legend>
+    <div class="opciones">
+      {PRODUCTS.map((p, i) => <label><input type="radio" name="formato" value={p.name} data-campo="Formato" checked={i === 0} /><span>{p.name}</span></label>)}
+    </div>
+  </fieldset>
+  <label class="campo">Cantidad
+    <input type="text" data-campo="Cantidad" placeholder={negocio ? 'Kilos o bolsas' : 'Kilos, bolsas o invitados'} autocomplete="off" maxlength="80" />
+  </label>
+  <div class="dos">
+    <label class="campo">Comuna
+      <input type="text" data-campo="Comuna" list="comunas" placeholder={ejComuna} autocomplete="off" maxlength="60" />
+    </label>
+    {negocio ? (
+      <label class="campo">¿Qué días lo necesitas?
+        <input type="text" data-campo="Días" placeholder="Ej: martes y viernes" autocomplete="off" maxlength="80" />
+      </label>
+    ) : (
+      <label class="campo">Fecha de entrega
+        <input type="date" data-campo="Fecha" />
+      </label>
+    )}
+  </div>
+  <datalist id="comunas">{COMUNAS.map((c) => <option value={c} />)}</datalist>
+  <button class="btn btn-wa" type="submit"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa"/></svg> Enviar por WhatsApp</button>
+  <p class="nota">Se abre WhatsApp con tu mensaje listo. Tú lo revisas y lo envías.</p>
+</form>

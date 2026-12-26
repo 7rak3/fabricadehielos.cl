@@ -1,0 +1,101 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Sprite from '../components/Sprite.astro';
+import { SITE, MAPS_DIRECTIONS, wa } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  msg?: string; // mensaje de WhatsApp de toda la página
+  landing?: boolean; // aterrizaje de anuncios: sin menú
+  visita?: boolean; // la acción principal es ir a Garibaldi 1553
+}
+const { title, description, msg, landing, visita } = Astro.props;
+const url = new URL(Astro.url.pathname.replace(/(\/index)?\.html$|\/$/, '') || '/', SITE.url).href; // sin .html, igual que la dirección publicada
+const og = `${SITE.url}/compartir-hielo-andino.jpg`;
+
+---
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <script is:inline>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-532ZZ4L2');</script>
+    <meta charset="utf-8" />
+    <script is:inline>/* las entradas se ocultan solo si hay JavaScript; si no llega a cargar, todo se muestra igual */(function(d){d.classList.add('js');setTimeout(function(){if(!('anima' in d.dataset))d.classList.remove('js')},3500)})(document.documentElement)</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#061c33" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="preload" href="/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CL" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={og} />
+  </head>
+  <body>
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-532ZZ4L2" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <Sprite />
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <Header msg={msg} landing={landing} visita={visita} />
+    <main id="main"><slot /></main>
+    <Footer msg={msg} />
+    <div class="contacto-fijo">
+      {visita ? (<>
+        <a class="fijo-wa" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-fijo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg> WhatsApp</a>
+        <a class="fijo-ruta" href={MAPS_DIRECTIONS} target="_blank" rel="noopener" data-cta="directions-fijo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin" /></svg> Cómo llegar</a>
+      </>) : (<>
+        <a class="fijo-tel" href={`tel:${SITE.phone}`} data-cta="call-fijo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-phone" /></svg> Llamar</a>
+        <a class="fijo-wa" href={wa(msg)} target="_blank" rel="noopener" data-cta="whatsapp-fijo"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-wa" /></svg> Cotizar por WhatsApp</a>
+      </>)}
+    </div>
+    <script>import '../scripts/anima';</script>
+    <script>
+      // Eventos para Tag Manager / Google Ads: cotizar_whatsapp, llamar, como_llegar
+      const w = window as any;
+      const medir = (event: string, cta_ubicacion: string) => {
+        (w.dataLayer = w.dataLayer || []).push({ event, cta_ubicacion, cta_pagina: location.pathname });
+      };
+      document.addEventListener('click', (e) => {
+        const a = (e.target as Element).closest<HTMLElement>('[data-cta]');
+        if (!a) return;
+        const id = a.dataset.cta!;
+        medir(id.startsWith('whatsapp') ? 'cotizar_whatsapp' : id.startsWith('call') ? 'llamar' : 'como_llegar', id);
+      });
+      document.querySelectorAll<HTMLFormElement>('[data-cotizador]').forEach((form) => {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const lineas = [form.querySelector<HTMLInputElement>('[name=text]')!.value];
+          form.querySelectorAll<HTMLInputElement>('[data-campo]').forEach((c) => {
+            if (c.type === 'radio' && !c.checked) return;
+            let v = c.value.trim();
+            if (c.type === 'date') v = v.split('-').reverse().join('-');
+            if (v) lineas.push(`${c.dataset.campo}: ${v}`);
+          });
+          medir('cotizar_whatsapp', 'cotizador');
+          const url = `${form.action}?text=${encodeURIComponent(lineas.join('\n'))}`;
+          const tab = window.open(url, '_blank');
+          if (tab) tab.opener = null; else location.href = url;
+        });
+      });
+      const menu = document.querySelector<HTMLDetailsElement>('.menu');
+      document.addEventListener('click', (e) => {
+        if (menu?.open && ((e.target as Element).closest('.menu a') || !menu.contains(e.target as Node))) menu.open = false;
+      });
+    </script>
+  </body>
+</html>
+

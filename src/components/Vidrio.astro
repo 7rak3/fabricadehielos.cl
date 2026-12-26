@@ -1,0 +1,41 @@
+---
+// Foto de fondo de las portadas. Parte empañada y se aclara; con "vivo" (solo la portada principal) queda detrás
+// de un vidrio helado con gotas que corren y que se puede limpiar con el dedo (scripts/condensacion.ts).
+import { getImage } from 'astro:assets';
+import sharp from 'sharp';
+import portada from '../assets/hielo-portada.webp';
+const { vivo = false } = Astro.props as { vivo?: boolean };
+// en los aterrizajes la foto va bajo un velo oscuro: basta con una más chica, que carga antes
+const sizes = vivo ? '(max-width: 900px) 160vw, 100vw' : '(max-width: 900px) 100vw, 60vw';
+// el celular en vertical solo alcanza a mostrar el centro de la foto: se le manda recortada (4:5), que pesa menos y se ve más nítida
+const sizesCel = vivo ? '100vw' : '65vw';
+const fotos = async (format: 'avif' | 'webp', anchos: number[], alto: number) =>
+  (await Promise.all(anchos.map(async (width) => `${(await getImage({ src: portada, format, width, height: Math.round(width * alto), fit: 'cover' })).src} ${width}w`))).join(', ');
+const cel = [640, 900, 1200], pc = [720, 1080, 1600, 2400], alto = portada.height / portada.width;
+const [celAvif, celWebp, avif, webp] = await Promise.all([fotos('avif', cel, 1.25), fotos('webp', cel, 1.25), fotos('avif', pc, alto), fotos('webp', pc, alto)]);
+const mini = await sharp('src/assets/hielo-portada.webp').resize(56).blur(3).webp({ quality: 70 }).toBuffer();
+---
+<picture>
+  <source media="(max-width: 500px)" type="image/avif" srcset={celAvif} sizes={sizesCel} />
+  <source media="(max-width: 500px)" type="image/webp" srcset={celWebp} sizes={sizesCel} />
+  <source type="image/avif" srcset={avif} sizes={sizes} />
+  <img class="bg" src={webp.split(', ').at(-1)!.split(' ')[0]} srcset={webp} sizes={sizes} alt="" width={portada.width} height={portada.height} loading="eager" fetchpriority="high" decoding="async" />
+</picture>
+<div class="vaho" style={`background-image:url(data:image/webp;base64,${mini.toString('base64')})`}></div>
+{vivo && <canvas class="gotas" aria-hidden="true"></canvas>}
+<script>
+  const hero = document.querySelector<HTMLElement>('.con-foto');
+  const foto = hero?.querySelector<HTMLImageElement>('.bg img, img.bg');
+  if (hero && foto) {
+    const lista = () => hero.classList.add('lista');
+    const ahorro = (navigator as any).connection?.saveData;
+    const vivo = hero.querySelector('.gotas') && !ahorro && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    foto.decode().catch(() => {}).then(async () => {
+      if (!vivo) return lista();
+      setTimeout(lista, 3500);
+      // primero entra el texto; el vidrio, que es lo pesado, parte después
+      const [m] = await Promise.all([import('../scripts/condensacion'), new Promise((r) => setTimeout(r, Math.max(1100 - performance.now(), 0)))]);
+      await m.condensar(hero);
+    }).catch(() => {}).finally(lista);
+  }
+</script>
